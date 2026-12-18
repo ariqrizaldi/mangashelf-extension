@@ -19,3 +19,18 @@ Run **node --test tests/model.test.mjs**. To package the catalog-free edition, r
 [Kebijakan privasi / Privacy policy](https://ariqrizaldi.github.io/mangashelf-privacy/)
 
 MangaShelf is not affiliated with MyAnimeList. See NOTICE.txt for font attribution. This repository does not carry a general source-code license.
+
+## Import katalog lokal (opsional)
+
+1. Unduh [dataset asli dari Kaggle](https://www.kaggle.com/datasets/patelris/anime-and-manga-dataset-2026), sesuai ketentuan sumber.
+2. Gunakan **Code → Download ZIP** di GitHub dan ekstrak MangaShelf. Jangan jalankan di clone Git: katalog hasil impor sengaja disimpan di luar Git.
+3. Di PowerShell dalam folder hasil ekstraksi, jalankan dengan Python 3:
+
+   py -3 tools/import-catalog.py "C:\path\ke\archive.zip"
+
+   Berkas manga_dataset.csv yang sudah diekstrak juga bisa digunakan.
+4. Muat folder itu di Chrome. Jika sudah dipasang dari folder yang sama, muat ulang ekstensi, buka rak, lalu pilih **Data & backup → Perbarui master** jika muncul. Cadangkan koleksi sebelum berpindah folder atau profil.
+
+Importir berjalan offline, tidak mengunggah data, dan tidak menyalin sinopsis, rating, atau URL sampul dari snapshot. Ia membaca judul, nama penulis, jenis manga, status, volume, dan ID untuk pencarian lokal. Katalog tidak otomatis disertakan dalam repo GitHub.
+
+Atribusi: patelris, *Anime & Manga Analytics Dataset (2026)*, dilabeli [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) di Kaggle. Data sumber: MyAnimeList melalui Jikan. MangaShelf memfilter tipe, menormalkan kolom, dan menghapus duplikat.
