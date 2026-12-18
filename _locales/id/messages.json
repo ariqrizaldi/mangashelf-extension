@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Catat koleksi manga per rilisan, cek volume yang sudah dimiliki, dan siapkan daftar belanja."
+  },
+  "actionTitle": {
+    "message": "MangaShelf · Cek volume"
+  }
+}

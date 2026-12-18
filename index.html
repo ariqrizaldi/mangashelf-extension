@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MangaShelf</title>
+    <link rel="icon" href="assets/32.png" />
+    <script src="src/theme.js"></script>
+    <link rel="stylesheet" href="src/style.css" />
+    <script src="src/app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="#koleksi"><img src="assets/48.png" alt="" />MangaShelf</a>
+        <div class="search">
+          <input
+            id="search"
+            type="search"
+            aria-label="Cari koleksi"
+            data-aria-en="Search collection"
+            data-placeholder-en="Search your collection by title or author…"
+            placeholder="Cari judul atau penulis di koleksi…"
+            maxlength="200"
+            spellcheck="false"
+            autocomplete="off"
+          />
+        </div>
+        <button data-act="add" class="primary" data-en="＋ Add manga">＋ Tambah manga</button>
+      </div>
+    </header>
+    <nav class="wrap row" aria-label="Menu utama" data-aria-en="Main menu">
+      <a href="#koleksi" data-en="Collection">Koleksi</a>
+      <a href="#kurang" data-en="Missing books">Daftar kurang</a>
+      <a href="#jenis" data-en="Editions">Jenis rilisan</a>
+      <a href="#data" data-en="Data &amp; backup">Data &amp; backup</a>
+      <select id="language" aria-label="Bahasa" data-aria-en="Language">
+        <option value="id" lang="id">Indonesia</option>
+        <option value="en" lang="en">English</option>
+      </select>
+      <button type="button" id="theme" aria-label="Gunakan tema terang"></button>
+    </nav>
+    <div class="wrap" id="banner" aria-live="polite"></div>
+    <main class="wrap" id="main">Membuka koleksi…</main>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+    <div role="status" id="toast" popover="manual"></div>
+  </body>
+</html>

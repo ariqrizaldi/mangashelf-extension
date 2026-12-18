@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Track manga by edition, check which volumes you own, and build a shopping list."
+  },
+  "actionTitle": {
+    "message": "MangaShelf · Check volumes"
+  }
+}

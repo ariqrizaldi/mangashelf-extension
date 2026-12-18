@@ -1,0 +1,9 @@
+*.zip
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+test-results/
+backups/
+web-store-release*/

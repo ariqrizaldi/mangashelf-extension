@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>MangaShelf · Cek cepat</title>
+    <script src="src/theme.js"></script>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="module" src="src/popup.js"></script>
+  </head>
+  <body class="popup">
+    <div class="row spread">
+      <div class="brand"><img src="assets/32.png" alt="" />MangaShelf</div>
+      <select id="language" aria-label="Bahasa" data-aria-en="Language">
+        <option value="id" lang="id" title="Bahasa Indonesia">ID</option>
+        <option value="en" lang="en" title="English">EN</option>
+      </select>
+      <button type="button" id="theme" aria-label="Gunakan tema terang"></button>
+      <a class="button" href="index.html" target="_blank" data-en="Shelf ↗">Rak ↗</a>
+    </div>
+    <main>
+      <div class="search">
+        <input
+          type="search"
+          id="search"
+          aria-label="Cari koleksi"
+          data-aria-en="Search collection"
+          data-placeholder-en="Title, author, or Naruto vol 25…"
+          maxlength="200"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Cari judul, penulis, atau Naruto vol 25…"
+          autofocus
+        />
+      </div>
+      <div id="results" aria-live="polite">Membuka koleksi…</div>
+    </main>
+    <footer class="row spread">
+      <a href="index.html#kurang" target="_blank" data-en="Missing books ↗">Daftar kurang ↗</a>
+      <a class="button primary" href="index.html#tambah" target="_blank" data-en="＋ Add manga"
+        >＋ Tambah manga</a
+      >
+    </footer>
+  </body>
+</html>

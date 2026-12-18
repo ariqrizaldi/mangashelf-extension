@@ -1,0 +1,3 @@
+MangaShelf public source edition does not bundle any third-party manga catalog or cover images.
+
+Press Start 2P and IBM Plex Sans are included under the SIL Open Font License 1.1. See the license files in assets/.
