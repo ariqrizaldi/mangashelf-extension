@@ -4,11 +4,26 @@ A Chrome Manifest V3 extension for tracking physical manga collections by editio
 
 This public source edition does not ship the third-party manga catalog or cover files. Manual entry and importing a compatible collection backup work without a built-in catalog. On MyAnimeList manga detail pages, the Add to MangaShelf button can prefill a local entry after you click it.
 
-## Try it locally
+## Cara memasang / Install on Chrome
 
-1. Clone or download the repository.
-2. Open chrome://extensions and enable **Developer mode**.
-3. Select **Load unpacked** and choose the folder containing manifest.json.
+Panduan ini untuk **Chrome desktop**. Gambar di bawah adalah ilustrasi; nama tombol bisa berbeda menurut bahasa Chrome.
+
+### 1. Unduh ZIP / Download ZIP
+Di repo ini, pilih **Code → Download ZIP**, lalu ekstrak. Gunakan folder hasil ekstraksi, bukan berkas ZIP.
+
+![Ilustrasi menu Code di GitHub dengan tombol Download ZIP disorot](docs/install/01-download.svg)
+
+### 2. Muat ekstensi / Load unpacked
+Buka `chrome://extensions`, aktifkan **Developer mode** (Mode developer), klik **Load unpacked**, lalu pilih folder yang langsung berisi `manifest.json`.
+
+![Ilustrasi Developer mode aktif dan tombol Load unpacked di chrome://extensions](docs/install/02-load.svg)
+
+### 3. Sematkan MangaShelf / Pin MangaShelf
+Buka menu **Extensions** (ikon puzzle), klik **pin** di samping MangaShelf, lalu klik ikon MangaShelf di toolbar.
+
+![Ilustrasi menu Extensions dengan tombol pin untuk MangaShelf](docs/install/03-pin.svg)
+
+[Lihat panduan di situs MangaShelf](https://ariqrizaldi.github.io/mangashelf-extension/#pasang).
 
 Use a separate installation or browser profile when testing. Export a JSON backup from your current installation before switching. Collection data is stored locally and is not automatically shared across extension IDs.
 
