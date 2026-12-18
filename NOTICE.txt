@@ -1,3 +1,10 @@
-MangaShelf public source edition does not bundle any third-party manga catalog or cover images.
+The bundled public catalog contains Wikidata structured data (CC0 1.0):
+https://www.wikidata.org/wiki/Wikidata:Licensing
+https://creativecommons.org/publicdomain/zero/1.0/
+Snapshot: 2026-12-18; each record includes a wikidata_id for provenance.
+Records were selected by Wikidata work type (Q21198342, Q21202185, Q8274,
+Q74262765 or Q137637896), with a unique P4087 identifier and at least one
+Indonesian, English or Japanese label. Author names use P50 English labels.
+No cover images, Kaggle snapshot, inferred edition totals or release status are bundled.
 
 Press Start 2P and IBM Plex Sans are included under the SIL Open Font License 1.1. See the license files in assets/.

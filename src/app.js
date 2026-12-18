@@ -168,7 +168,9 @@ async function chooseTitle() {
   let sequence = 0;
   async function suggest() {
     const request = ++sequence;
-    const found = await searchCatalog(entries, input.value);
+    const found = input.value.trim()
+      ? await searchCatalog(entries, input.value)
+      : (await Promise.all([13, 11, 126287, 135496].map((id) => entries.byId(id)))).filter(Boolean);
     if (request !== sequence || !target.isConnected || !dialog.open) return;
     target.innerHTML =
       found
@@ -177,7 +179,7 @@ async function chooseTitle() {
           const alt = [m.judul_inggris, m.judul_jepang].find((t) => t && t !== m.judul);
           return `<button type="button" class="match" data-act="pick" data-id="${m.mal_id}">
       <span class="name"><strong>${esc(m.judul)}</strong><small>${esc([alt, m.author].filter(Boolean).join(' · '))}</small>
-      <small>${esc(m.tipe)} · ${m.volumes || '?'} vol · ${releaseState(m) === 'tamat' ? tr('Tamat', 'Finished') : 'Ongoing'}${existing ? tr(' · Pilih edisi lain', ' · Choose another edition') : ''}</small></span></button>`;
+      <small>${esc(m.tipe)} · ${m.volumes || '?'} vol${m.status_mal ? ' · ' + (releaseState(m) === 'tamat' ? tr('Tamat', 'Finished') : 'Ongoing') : ''}${existing ? tr(' · Pilih edisi lain', ' · Choose another edition') : ''}</small></span></button>`;
         })
         .join('') ||
       (input.value.trim()

@@ -1,12 +1,17 @@
 """Only include runtime files. Keep developer tools, credentials and test data out."""
 from pathlib import Path
+import hashlib
 import json
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
 manifest = json.loads((root / 'manifest.json').read_text(encoding='utf8'))
 meta = json.loads((root / 'meta.json').read_text(encoding='utf8'))
-master = json.loads((root / 'master-manga.json').read_text(encoding='utf8'))
+master_bytes = (root / 'master-manga.json').read_bytes()
+expected = (root / 'tools' / 'public-catalog.sha256').read_text(encoding='ascii').strip()
+if hashlib.sha256(master_bytes).hexdigest() != expected:
+    raise SystemExit('Public packaging requires the original bundled Wikidata catalog. Do not package a local import.')
+master = json.loads(master_bytes)
 assert master['meta'] == meta
 assert meta['jumlah'] == len(master['data']) == len({m['mal_id'] for m in master['data']})
 output = root / f"MangaShelf-{manifest['version']}.zip"

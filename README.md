@@ -2,7 +2,7 @@
 
 A Chrome Manifest V3 extension for tracking physical manga collections by edition and volume. It supports manual entry, owned-volume checks, missing-volume lists, and JSON backup and import. It does not provide manga chapters.
 
-This public source edition does not ship the third-party manga catalog or cover files. Manual entry and importing a compatible collection backup work without a built-in catalog. On MyAnimeList manga detail pages, the Add to MangaShelf button can prefill a local entry after you click it.
+Setelah dipasang, buka rak lalu pilih **+ Tambah manga**. Katalog bawaan berisi **7.981 judul** dari [Wikidata (CC0)](https://www.wikidata.org/wiki/Wikidata:Licensing), bisa dicari offline tanpa akun atau impor. Jumlah volume dapat diisi sesuai edisi yang kamu koleksi. Sampul dan katalog Kaggle tidak disertakan. On MyAnimeList manga detail pages, the Add to MangaShelf button can prefill a local entry after you click it.
 
 ## Cara memasang / Install on Chrome
 
@@ -29,11 +29,13 @@ Use a separate installation or browser profile when testing. Export a JSON backu
 
 ## Verify and package
 
-Run **node --test tests/model.test.mjs**. To package the catalog-free edition, run **python tools/package.py**. The resulting ZIP excludes tests and developer tools.
+Run **node --test tests/model.test.mjs**. To package the public edition with the bundled Wikidata catalog, run **python tools/package.py**. The resulting ZIP excludes tests and developer tools.
 
 [Kebijakan privasi / Privacy policy](https://ariqrizaldi.github.io/mangashelf-privacy/)
 
 MangaShelf is not affiliated with MyAnimeList. See NOTICE.txt for font attribution. This repository does not carry a general source-code license.
+
+Sudah pakai versi GitHub lama? Cadangkan koleksi, perbarui berkas dari ZIP di folder ekstensi yang sama, lalu klik **Reload** di **chrome://extensions**. Buka rak dan pilih **Data & backup → Perbarui master** bila diminta. Jangan mengganti folder yang berisi katalog impor pribadi.
 
 ## Import katalog lokal (opsional)
 
@@ -46,6 +48,6 @@ MangaShelf is not affiliated with MyAnimeList. See NOTICE.txt for font attributi
    Berkas manga_dataset.csv yang sudah diekstrak juga bisa digunakan.
 4. Muat folder itu di Chrome. Jika sudah dipasang dari folder yang sama, muat ulang ekstensi, buka rak, lalu pilih **Data & backup → Perbarui master** jika muncul. Cadangkan koleksi sebelum berpindah folder atau profil.
 
-Importir berjalan offline, tidak mengunggah data, dan tidak menyalin sinopsis, rating, atau URL sampul dari snapshot. Ia membaca judul, nama penulis, jenis manga, status, volume, dan ID untuk pencarian lokal. Katalog tidak otomatis disertakan dalam repo GitHub.
+Importir berjalan offline, tidak mengunggah data, dan tidak menyalin sinopsis, rating, atau URL sampul dari snapshot. Ia membaca judul, nama penulis, jenis manga, status, volume, dan ID untuk pencarian lokal. Impor ini opsional dan mengganti katalog bawaan hanya di instalasi lokalmu. Dataset Kaggle tidak disertakan dalam paket GitHub.
 
 Atribusi: patelris, *Anime & Manga Analytics Dataset (2026)*, dilabeli [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) di Kaggle. Data sumber: MyAnimeList melalui Jikan. MangaShelf memfilter tipe, menormalkan kolom, dan menghapus duplikat.

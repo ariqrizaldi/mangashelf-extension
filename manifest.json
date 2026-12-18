@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MangaShelf",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "default_locale": "id",
   "description": "__MSG_description__",
   "permissions": ["storage"],
